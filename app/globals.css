@@ -1,0 +1,115 @@
+/* ─── Tokens ─── */
+:root {
+  /* Neutral ramp — warm-cool balanced whites, subtle chroma */
+  --n-0: oklch(0.995 0.002 240);
+  --n-50: oklch(0.985 0.003 240);
+  --n-100: oklch(0.965 0.004 240);
+  --n-150: oklch(0.945 0.005 240);
+  --n-200: oklch(0.92 0.006 240);
+  --n-300: oklch(0.85 0.008 240);
+  --n-400: oklch(0.68 0.012 240);
+  --n-500: oklch(0.54 0.015 240);
+  --n-600: oklch(0.42 0.018 240);
+  --n-700: oklch(0.32 0.02 240);
+  --n-800: oklch(0.22 0.018 240);
+  --n-900: oklch(0.14 0.015 240);
+  --n-950: oklch(0.08 0.012 240);
+
+  /* Accent — user-tweakable hue; L+C constant */
+  --accent-hue: 240;
+  --accent: oklch(0.58 0.17 var(--accent-hue));
+  --accent-soft: oklch(0.94 0.04 var(--accent-hue));
+  --accent-ink: oklch(0.28 0.1 var(--accent-hue));
+  --accent-fg: #fff;
+
+  /* Semantic */
+  --bg: var(--n-50);
+  --bg-elev: var(--n-0);
+  --ink: var(--n-900);
+  --ink-dim: var(--n-500);
+  --ink-faint: var(--n-400);
+  --rule: var(--n-200);
+  --rule-strong: var(--n-300);
+
+  --ok: oklch(0.65 0.15 150);
+  --warn: oklch(0.7 0.17 60);
+  --err: oklch(0.6 0.2 25);
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 18px;
+  --radius-xl: 28px;
+
+  --font-display: "Pretendard Variable", "Pretendard", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-ui: "Pretendard Variable", "Pretendard", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Pretendard Variable", "Pretendard", ui-monospace, "SF Mono", monospace;
+}
+
+:root[data-theme="dark"] {
+  --n-0: oklch(0.08 0.012 240);
+  --n-50: oklch(0.11 0.014 240);
+  --n-100: oklch(0.15 0.015 240);
+  --n-150: oklch(0.18 0.016 240);
+  --n-200: oklch(0.22 0.018 240);
+  --n-300: oklch(0.30 0.02 240);
+  --n-400: oklch(0.45 0.02 240);
+  --n-500: oklch(0.60 0.018 240);
+  --n-600: oklch(0.72 0.015 240);
+  --n-700: oklch(0.82 0.012 240);
+  --n-800: oklch(0.90 0.008 240);
+  --n-900: oklch(0.96 0.005 240);
+  --n-950: oklch(0.99 0.003 240);
+
+  --accent: oklch(0.72 0.16 var(--accent-hue));
+  --accent-soft: oklch(0.25 0.08 var(--accent-hue));
+  --accent-ink: oklch(0.85 0.1 var(--accent-hue));
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv11", "ss01";
+}
+button { font-family: inherit; cursor: pointer; }
+input, button, textarea { font-family: inherit; }
+
+/* Minimal reset */
+h1,h2,h3,h4,p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+/* Utility */
+.mono { font-family: var(--font-mono); font-feature-settings: "ss02", "zero"; }
+
+/* Scrollbar tame */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--n-300); border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Fade-in helper */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeInUp .35s ease both; }
+
+/* Attendee enter */
+@keyframes attendeeIn {
+  from { opacity: 0; transform: translateX(-8px); background: var(--accent-soft); }
+  to   { opacity: 1; transform: translateX(0); background: transparent; }
+}
+.attendee-new { animation: attendeeIn 1.2s ease both; }
+
+/* Pulse for live dot */
+@keyframes livePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+.live-dot { animation: livePulse 1.6s ease-in-out infinite; }
+
+/* Subtle focus ring */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
